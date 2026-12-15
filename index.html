@@ -84,12 +84,10 @@ nav [aria-current]{background:var(--top);color:var(--topink)}
 <nav aria-label="Onderdelen"><div class="in"><button id="tab-dag" data-tab="dag">Dag</button><button id="tab-week" data-tab="week">Week</button><button id="tab-vak" data-tab="vak">Toetsen</button></div></nav>
 <script>
 {
-// # week|titel|toelichting   = datum|totaal in pdf|opmerking   vak|taak|minuten
+// # week|titel|toelichting   = datum|totaal in pdf|opmerking   vak|taak|minuten|eigen id (voor later toegevoegde taken, zodat bestaande vinkjes kloppen)
 const RAW=`
 #15 – 20 december|Laatste schooldagen: max. 30–60 min per dag. Vanaf za 19 dec is het vakantie (3–4 uur per dag).
-=2026-12-15|55|
-W|Diagnostische set SE2-opgaven; markeer de vraagtypen die niet soepel gaan|40
-D|Gedichten kiezen en een leerplanning maken|15
+=2026-12-15|verplaatst||De taken van deze dag staan nu op zaterdag 19 en zondag 20 december.
 =2026-12-16|60|
 E|Overzicht van alle SE2-thema’s maken; begin met hoofdstuk 1|45
 N|PowerPoints bekijken; start checklist essayconventies|15
@@ -99,11 +97,14 @@ L|Samenvatting roman 1: personages, thema’s, motieven|15
 =2026-12-18|60|
 M|Eerste deel uit het boek leren; kernbegrippenlijst per paragraaf|30
 B|Filmidee, verhaalopbouw, taken en benodigdheden uitschrijven|30
-=2026-12-19|210|Kerstvakantie
+=2026-12-19|240|Kerstvakantie
+D|Gedichten kiezen en een leerplanning maken|15|v1
+W|Diagnostische set SE2-opgaven, eerste deel; markeer de vraagtypen die niet soepel gaan|15|v2
 W|Oud examen: SE2-vragen selecteren en volledig verbeteren|90
 E|Oud examen; schrijf bij elke fout op welke theorie je miste|90
 D|Gedicht 1 uit het hoofd leren|30
-=2026-12-20|210|
+=2026-12-20|235|
+W|Diagnostische set SE2-opgaven, tweede deel; markeer de vraagtypen die niet soepel gaan|25|v1
 M|Boek leren, schema’s maken, jezelf overhoren zonder boek|90
 G|China verdiepen; oorzaak-gevolgschema’s; 5 examenvragen|75
 L|Samenvatting roman 2 lezen|45
@@ -270,8 +271,8 @@ const weeks=[],days=[],tasks={};
 for(const l of RAW.trim().split('\n')){
   const p=l.slice(/^[#=]/.test(l)?1:0).split('|');
   if(l[0]=='#')weeks.push({t:p[0],n:p[1],days:[]});
-  else if(l[0]=='='){const d={d:p[0],tot:p[1],note:p[2],free:p[3],w:weeks.length-1,ts:[]};days.push(d);weeks.at(-1).days.push(d)}
-  else{const d=days.at(-1),t={id:d.d+'-'+d.ts.length,day:d,v:p[0],x:p[1],m:+p[2]||0,opt:p[1].startsWith('Optioneel')};d.ts.push(t);tasks[t.id]=t}
+  else if(l[0]=='='){const d={d:p[0],tot:p[1],note:p[2],free:p[3],w:weeks.length-1,ts:[],n:0};days.push(d);weeks.at(-1).days.push(d)}
+  else{const d=days.at(-1),t={id:d.d+'-'+(p[3]||d.n++),day:d,v:p[0],x:p[1],m:+p[2]||0,opt:p[1].startsWith('Optioneel')};d.ts.push(t);tasks[t.id]=t}
 }
 const all=Object.values(tasks),$=s=>document.querySelector(s);
 const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
@@ -299,8 +300,8 @@ const pct=([a,b])=>b?a/b*100+'%':'0%';
 const chip=v=>`<span class="chip" style="--a:${VAK[v][1]};--b:${VAK[v][2]}">${VAK[v][0]}</span>`;
 const item=(t,when)=>`<li class="${t.v=='T'?'ex':''}"><label class="task"><input type="checkbox" id="c-${t.id}" data-id="${t.id}">${chip(t.v)}<span class="min">${when?fmt(t.day.d,{weekday:'short',day:'numeric',month:'short'})+(t.m?' · ':''):''}${t.m?t.m+' min':''}</span><span class="txt">${t.x}</span></label></li>`;
 const list=(ts,w)=>`<ul>${ts.map(t=>item(t,w)).join('')}</ul>`;
-const free=d=>`<div class="free"><b>Vrij</b>${d.free}</div>`;
-const load2=d=>[d.tot&&(d.free?'Vrij':d.tot+' min'),d.note].filter(Boolean).join(' · ');
+const free=d=>`<div class="free"><b>${cap(d.tot)}</b>${d.free}</div>`;
+const load2=d=>[d.tot&&(d.free?cap(d.tot):d.tot+' min'),d.note].filter(Boolean).join(' · ');
 
 const views={
 dag(){const d=days[cur],late=d.d==today?all.filter(t=>t.day.d<today&&!t.opt&&t.v!='T'&&!isDone(t.id)):[];
@@ -323,7 +324,7 @@ function paint(){ // werkt alleen bij wat veranderde
   document.querySelectorAll('[data-id]').forEach(e=>e.checked=isDone(e.dataset.id));
   document.querySelectorAll('[data-bar]').forEach(e=>e.style.setProperty('--p',pct(stat(group(e.dataset.bar)))));
   document.querySelectorAll('[data-count]').forEach(e=>{const[a,b]=stat(group(e.dataset.count));e.textContent=a==b?(e.dataset.count[0]=='w'?'Week afgerond':'Alles klaar'):`${a} van ${b} klaar`});
-  document.querySelectorAll('#strip button').forEach((e,i)=>{const s=stat(days[i].ts);e.style.setProperty('--p',pct(s));e.setAttribute('aria-label',fmt(days[i].d,long)+(days[i].free?', vrij':`, ${s[0]} van ${s[1]} klaar`)+(e.className?', toets':''))});
+  document.querySelectorAll('#strip button').forEach((e,i)=>{const s=stat(days[i].ts);e.style.setProperty('--p',pct(s));e.setAttribute('aria-label',fmt(days[i].d,long)+(days[i].free?', '+days[i].tot:`, ${s[0]} van ${s[1]} klaar`)+(e.className?', toets':''))});
   const p=$('[data-day]');if(p){const[a,b]=stat(days[cur].ts);p.textContent=a==b?'Alles van deze dag is klaar.':`${a} van ${b} klaar`}
   const w=$('#where');if(w)w.textContent=!saved&&sync!='on'?'Let op: deze browser bewaart niets. Open de app in een gewoon venster, niet in privémodus.':sync=='on'?'Je vinkjes worden online bewaard en lopen gelijk op al je apparaten.':'Je vinkjes staan alleen op dit toestel. Open de app steeds via het icoon op je beginscherm, en maak af en toe een reservekopie.';
 }
