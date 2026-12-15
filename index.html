@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>SE2-rooster VWO 6</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="SE2-rooster">
+<meta name="theme-color" content="#ffd83d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17161c);--ink:light-dark(#1e1b2e,#f3f0ea);--mut:light-dark(#625e70,#aaa5b5);--line:light-dark(#e4e1ea,#35323f);--top:light-dark(#ffd83d,#3d330a);--topink:light-dark(#1e1b2e,#ffe889);--cell:light-dark(#ffeb9a,#54470f);--red:light-dark(#b3231a,#ff8d80);--redbg:light-dark(#ffe9e6,#42201d);--on:light-dark(#1e1b2e,#ffd83d);--onink:light-dark(#fff,#1e1b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,.num{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid light-dark(#3458d8,#9db4ff);outline-offset:2px}
+.in{width:100%;max-width:680px;margin:0 auto;padding-inline:16px}
+#scroll{flex:1;overflow-y:auto;overflow-x:hidden}
+header{background:var(--top);color:var(--topink);padding-block:calc(16px + env(safe-area-inset-top,0px)) 14px}
+header h1{font-size:17px;font-weight:700}
+#next{display:flex;align-items:center;gap:14px;margin:10px 0 2px}
+#next .num{font-size:60px;font-weight:700;line-height:.9}
+#next b{display:block;font:700 21px/1.15 Gabarito,system-ui,sans-serif}
+#strip{display:flex;gap:6px;overflow-x:auto;max-width:680px;margin:14px auto 0;padding:4px 16px;scrollbar-width:none;position:relative}
+#strip::-webkit-scrollbar{display:none}
+#strip button{flex:none;width:48px;height:66px;border:0;border-radius:12px;background:var(--cell);color:var(--topink);padding:0 0 12px;position:relative;overflow:hidden;font-size:13px;line-height:1.2}
+#strip b{display:block;font:700 20px/1.2 Gabarito,system-ui,sans-serif}
+#strip .t{background:light-dark(#c22b20,#8f2a22);color:#fff}
+#strip [aria-current]{background:light-dark(#1e1b2e,#ffd83d);color:light-dark(#fff,#1e1b2e)}
+#strip .t[aria-current]{box-shadow:inset 0 0 0 3px light-dark(#ff9c92,#b3231a)}
+#strip i{position:absolute;left:8px;right:8px;bottom:7px;height:5px;border-radius:3px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
+#strip i::after,.bar::after{content:"";display:block;height:100%;width:var(--p,0%);background:currentColor;border-radius:inherit;transition:width .25s}
+main{padding-block:20px 32px}
+.dh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dh h2{font-size:26px;flex:1}
+.ib{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;font-size:22px;line-height:1}
+.ib:disabled{opacity:.3}
+.mut{color:var(--mut);margin:0;font-size:15px}
+.note{font-weight:600}
+ul{list-style:none;padding:0;margin:12px 0 0}
+li{border-bottom:1px solid var(--line)}
+label.task{display:grid;grid-template-columns:30px 1fr auto;gap:2px 12px;padding:13px 0;cursor:pointer;align-items:start;touch-action:manipulation}
+.task input{appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--mut);border-radius:9px;display:grid;place-items:center;grid-row:1/3}
+.task input:checked{background:var(--on);border-color:var(--on)}
+.task input:checked::after{content:"";width:7px;height:13px;border:solid var(--onink);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.chip{justify-self:start;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:600;background:light-dark(var(--a),var(--b));color:light-dark(var(--b),var(--a))}
+.min{font-size:14px;color:var(--mut);white-space:nowrap}
+.txt{grid-column:2/4}
+.task:has(:checked) .txt{color:var(--mut);text-decoration:line-through}
+.ex{background:var(--redbg);margin-inline:-12px;padding-inline:12px;border-radius:14px;border:0}
+.ex .txt{color:var(--red);font-weight:600}
+h3{font-size:19px;margin-top:30px}
+.free{background:var(--top);color:var(--topink);border-radius:16px;padding:22px;margin-top:14px}
+.free b{font:700 24px Gabarito,system-ui,sans-serif;display:block}
+.done{font-weight:600;margin-top:16px}
+.wk{display:flex;gap:6px;overflow-x:auto;margin:0 0 18px;padding:3px}
+.wk button{flex:1 1 0;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:600}
+.wk [aria-current]{background:var(--on);color:var(--onink);border-color:var(--on)}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;color:var(--on);margin:8px 0}
+.day{margin-top:26px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day h3{margin:0}
+.row{padding:14px 0}.row>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row p{margin:4px 0 0}
+.tt{display:grid;grid-template-columns:64px 1fr;gap:12px;width:100%;text-align:left;background:none;border:0;padding:12px 0;align-items:center}
+.tt .num{font-size:30px;color:var(--red);text-align:center}.tt small{display:block;font:600 13px Figtree,system-ui,sans-serif}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.act button{min-height:44px;border-radius:12px;border:1px solid var(--mut);background:none;padding:0 16px;font-weight:600}
+textarea{width:100%;font-size:16px;border:1px solid var(--mut);border-radius:12px;background:var(--bg);padding:10px;min-height:76px}
+nav{border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .in{display:flex;gap:6px;padding-block:6px}
+nav button{flex:1;min-height:48px;border:0;border-radius:12px;background:none;font-weight:600;color:var(--mut)}
+nav [aria-current]{background:var(--top);color:var(--topink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="scroll">
+<header><div class="in"><h1>SE2-rooster VWO 6</h1><div id="next"></div></div><div id="strip" role="group" aria-label="Kies een dag"></div></header>
+<main class="in" id="main"></main>
+</div>
+<nav aria-label="Onderdelen"><div class="in"><button id="tab-dag" data-tab="dag">Dag</button><button id="tab-week" data-tab="week">Week</button><button id="tab-vak" data-tab="vak">Toetsen</button></div></nav>
+<script>
+{
+// # week|titel|toelichting   = datum|totaal in pdf|opmerking   vak|taak|minuten
+const RAW=`
+#15 – 20 december|Laatste schooldagen: max. 30–60 min per dag. Vanaf za 19 dec is het vakantie (3–4 uur per dag).
+=2026-12-15|55|
+W|Diagnostische set SE2-opgaven; markeer de vraagtypen die niet soepel gaan|40
+D|Gedichten kiezen en een leerplanning maken|15
+=2026-12-16|60|
+E|Overzicht van alle SE2-thema’s maken; begin met hoofdstuk 1|45
+N|PowerPoints bekijken; start checklist essayconventies|15
+=2026-12-17|60|
+G|Start China: tijdlijn en belangrijkste ontwikkelingen|45
+L|Samenvatting roman 1: personages, thema’s, motieven|15
+=2026-12-18|60|
+M|Eerste deel uit het boek leren; kernbegrippenlijst per paragraaf|30
+B|Filmidee, verhaalopbouw, taken en benodigdheden uitschrijven|30
+=2026-12-19|210|Kerstvakantie
+W|Oud examen: SE2-vragen selecteren en volledig verbeteren|90
+E|Oud examen; schrijf bij elke fout op welke theorie je miste|90
+D|Gedicht 1 uit het hoofd leren|30
+=2026-12-20|210|
+M|Boek leren, schema’s maken, jezelf overhoren zonder boek|90
+G|China verdiepen; oorzaak-gevolgschema’s; 5 examenvragen|75
+L|Samenvatting roman 2 lezen|45
+#21 – 27 december|Kerstvakantie: 3–4 uur per dag. Pauze van 5–10 min bij blokken langer dan 60–75 min.
+=2026-12-21|240|
+W|Oude-examenset op tijd; verbeter en noteer terugkerende fouten|90
+E|Theorieblok + 8–10 toepassingsvragen|75
+N|Essay 1 schrijven met de conventies-checklist|45
+D|Luisteroefening; transcript en antwoorden controleren|30
+=2026-12-22|240|
+G|Context Steden en burgers volledig leren: tijdlijn + kernbegrippen|90
+M|Boek leren + examenopdrachten bij de behandelde stof|90
+B|Storyboard en shotlist voor je film uitwerken|60
+=2026-12-23|240|
+W|Oud examen, focus op lastige onderdelen; fouten opnieuw zonder uitwerking|90
+E|Oude-examenvragen over de behandelde hoofdstukken|90
+D|Gedicht 1 herhalen, gedicht 2 leren|30
+L|Bronnenpakket lezen + aantekeningen maken|30
+=2026-12-24|150|Lichtere dag
+G|Context de Verlichting leren; vergelijk met Steden en burgers|75
+N|Essay 2 schrijven of essay 1 herschrijven|45
+D|Leesoefening; markeer signaal- en verwijswoorden|30
+=2026-12-25|vrij|Feestdag|Geen verplichte studie. Eventueel max. 20 min gedichten rustig herhalen.
+=2026-12-26|240|
+W|Gemengde oude-examenvragen onder tijdsdruk|90
+E|Oud examen; berekeningen en uitlegvragen zorgvuldig nakijken|90
+M|Boek herhalen + examenopdrachten maken|60
+=2026-12-27|210|
+G|China actief leren: begrippenkaart + examenvragen|90
+L|Samenvatting roman 3; vergelijk de drie romans op thema’s|60
+D|Luisteroefening|30
+B|Opnames of uitwerking van je film|30
+#28 december – 3 januari|Kerstvakantie: verdiepen en veel examengericht oefenen.
+=2026-12-28|240|
+W|Oud examen op tijd; verbeter en maak een foutenlijst|90
+E|Theorie herhalen + set examenvragen|75
+M|Nieuw boekgedeelte leren; begrippen ophalen zonder boek|45
+D|Gedicht 2 uit het hoofd oefenen|30
+=2026-12-29|240|
+G|Alle drie de contexten in schema’s; extra aandacht voor China|90
+W|Zwakke vraagtypen opnieuw oefenen|75
+B|Filmopnames of montage|75
+=2026-12-30|240|
+E|Oud examen volledig nakijken; theorie bij fouten opzoeken|90
+M|Boek leren + examenopdrachten; antwoorden volledig formuleren|75
+N|Essay 3: let op structuur, register en linking words|45
+D|Gedichten 1 en 2 herhalen|30
+=2026-12-31|180|Oudejaarsdag, stop op tijd
+W|Korte oude-examenset; fouten opnieuw maken|75
+E|Foutenlijst doornemen|30
+D|Gedichten 1 en 2 reproduceren; reader literatuurgeschiedenis|45
+L|Bronnen herlezen; citaten en argumenten noteren|30
+=2027-01-01|vrij|Nieuwjaarsdag|Geen verplichte studie.
+=2027-01-02|240|
+W|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90
+E|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90
+G|China-herhaling + examenvragen|60
+=2027-01-03|210|
+M|Grote delen uit het boek herhalen + set examenopdrachten|75
+D|Luister- en leesoefening; noteer welke strategieën helpen|45
+L|Oefenessay 1 schrijven met bronnen|45
+B|Laatste montage / afronding van je film|45
+#4 – 10 januari|Laatste voorbereiding: 2–2,5 uur per dag. Geef tijd aan het eerstvolgende examen.
+=2027-01-04|150|
+W|Oud examen, focus op de twee zwakste onderdelen|60
+E|Theorie herhalen + examenvragen over lastigste onderwerpen|60
+M|Begrippen actief ophalen|30
+=2027-01-05|150|
+G|China grondig herhalen; tijdlijn; een langere examenvraag|60
+N|Essay 4 schrijven of een eerder essay verbeteren|45
+D|Reader literatuurgeschiedenis leren|45
+=2027-01-06|150|
+W|Oud examen op tijd; verbeter elke vraag, fouttypen opnieuw|60
+E|Oude-examenvragen en berekeningen oefenen|60
+L|Oefenessay 2 schrijven met bronnen|30
+=2027-01-07|150|
+M|Boek leren + examenopdrachten; kun je de theorie toepassen?|60
+G|Steden en burgers + Verlichting herhalen met oude examenvragen|60
+D|Gedichten hardop uit het hoofd opzeggen|30
+=2027-01-08|150|
+N|Conventies actief reproduceren; essay-opzet maken|45
+D|Lees- en luisteroefening; fouten analyseren|45
+L|Drie romans vergelijken; bronnen doornemen|30
+E|Foutenlijst herhalen|30
+=2027-01-09|150|
+W|Groot deel van een oud examen of SE2-set onder tijdsdruk|90
+M|Examenopdrachten bij zwakke onderdelen|60
+=2027-01-10|150|
+E|Examenset onder tijdsdruk; daarna nakijken|75
+G|Oud examen/essayvragen; fouten verdelen over de drie contexten|75
+#11 – 17 januari|Toetsweek 1: Engels, Duits, MAW. Extra voorbereiding op Economie, Geschiedenis en Wiskunde A.
+=2027-01-11|150|
+N|Laatste essayconventies en essaystructuur herhalen|45
+D|Gedichten uit het hoofd + korte luisteroefening|45
+M|Kernstof herhalen + examenvragen maken|60
+=2027-01-12|120|Stop op tijd, spullen klaarleggen
+N|Lichte herhaling conventies; geen nieuw essay meer|30
+M|Begrippen en theorie ophalen zonder boek|45
+D|Gedichten en literatuurgeschiedenis kort herhalen|45
+=2027-01-13||Toetsdag
+T|Engels (120 min, op computer)|
+D|Optioneel: gedichten/reader herhalen, alleen als je energie hebt|45
+=2027-01-14|180|
+D|Gedichten uit het hoofd + reader literatuurgeschiedenis|60
+M|Begrippen ophalen + 4–6 examenopdrachten (zwakke onderdelen)|90
+E|Formules en begrippen rustig ophalen|30
+=2027-01-15||Toetsdag
+T|Duits (75 min) en MAW (volgens rooster)|
+E|Optioneel na pauze: formules, begrippen, foutenlijst|60
+G|Optioneel: China-tijdlijn doornemen|30
+=2027-01-16|270|Blokken met pauzes
+E|Kernmodellen, berekeningen, foutenlijst; korte examenvragenset|120
+G|China + de contexten; examenvragen; fouten herhalen|105
+W|Foutenlijst; zwakke vraagtypen opnieuw oefenen|45
+=2027-01-17|270|Stop op tijd
+E|Oude-examenvragen op tijd (EC2/EC7); volledig nakijken|105
+G|Oud examen/essayvragen; extra China, dan Steden en burgers, Verlichting|105
+W|Oude-examenvragen op tijd; vraagtypen uit je foutenlijst|60
+#18 – 24 januari|Toetsweek 2: Economie, Geschiedenis, Nederlands, Wiskunde A. Daarna alleen nog Kunst Algemeen.
+=2027-01-18||Toetsdag
+T|Economie (EC2/EC7) en Geschiedenis (150 min)|
+L|Optioneel na rust: kernpunten romans + essaystructuur|30
+W|Optioneel: formule- en stappenoverzicht bekijken|30
+=2027-01-19||Toetsdag
+L|Vooraf: kernpunten van de drie romans + essaystructuur|25
+T|Nederlands (op computer)|
+W|Na pauze: oud-examenset op tijd (±75 min) + fouten analyseren (±45 min)|120
+=2027-01-20||Uitloopdag
+W|Vooraf alleen formule-/stappenoverzicht en foutenlijst. Geen nieuwe stof.|30
+T|Wiskunde A. Daarna: toetsweek afgerond!|
+=2027-01-21|60|Alleen Kunst Algemeen
+K|Toetsstof, thema’s, begrippen en lesmateriaal verzamelen; overzicht maken|60
+=2027-01-22|75|
+K|Eerste deel van de stof leren; begrippenlijst maken|75
+=2027-01-23|90|
+K|Leer verder; koppel begrippen aan kunstwerken/voorbeelden uit de les|90
+=2027-01-24|60|
+K|Actief herhalen zonder boek; toepassingsvragen oefenen|60
+#25 – 29 januari|Alleen Kunst Algemeen. Toets op vrijdag 29 januari.
+=2027-01-25|60|
+K|Lastigste onderdeel leren en een schema maken|60
+=2027-01-26|75|
+K|Oefenvragen maken en fouten verbeteren|75
+=2027-01-27|75|
+K|Alle thema’s herhalen; begrippen toepassen op voorbeelden|75
+=2027-01-28|45–60|Op tijd stoppen
+K|Laatste herhaling van kernbegrippen en voorbeelden|
+=2027-01-29||Toetsdag
+K|Vooraf alleen kort je kernoverzicht bekijken|
+T|Kunst Algemeen|`;
+const VAK={
+W:['Wiskunde A','#cfe2ff','#173f7d','Oude examens: eerst zelf maken, dan nakijken, fouttypen noteren en vergelijkbare vragen opnieuw maken.'],
+E:['Economie','#d0f0d8','#145229','Wissel theorie en examenopgaven af. Schrijf bij berekeningen waarom je een formule of stap gebruikt.'],
+M:['MAW','#ffdfbf','#753b06','Veel boek leren; sluit elk leerblok af met examenopdrachten. Oefen definities én toepassen.'],
+G:['Geschiedenis','#f0dcc6','#5d3a18','China krijgt extra tijd (nieuw). Leer de drie contexten, oefen daarna veel oude examens.'],
+L:['Nederlands','#e2d8fa','#46278a','Lees de drie romansamenvattingen, bestudeer de bronnen en schrijf meerdere essays met bronverwijzingen.'],
+D:['Duits','#fff0ad','#614b00','Geen woordjeslijsten: gedichten uit het hoofd, reader literatuurgeschiedenis, luisteren en lezen.'],
+N:['Engels','#c9eef0','#0f4c52','Schrijf meerdere essays; gebruik de PowerPoints als checklist voor conventies en opbouw.'],
+B:['Kunst BV','#ffd6e6','#861f4e','Film klaar vóór 4 januari.'],
+K:['Kunst Algemeen','#dfdfff','#33339c','Begint pas op 21 januari.'],
+T:['Toets','#ffd0cb','#a01c14','']};
+const TOETS=[['2027-01-13','Engels'],['2027-01-15','Duits en MAW'],['2027-01-18','Economie en Geschiedenis'],['2027-01-19','Nederlands'],['2027-01-20','Wiskunde A'],['2027-01-29','Kunst Algemeen']];
+const weeks=[],days=[],tasks={};
+for(const l of RAW.trim().split('\n')){
+  const p=l.slice(/^[#=]/.test(l)?1:0).split('|');
+  if(l[0]=='#')weeks.push({t:p[0],n:p[1],days:[]});
+  else if(l[0]=='='){const d={d:p[0],tot:p[1],note:p[2],free:p[3],w:weeks.length-1,ts:[]};days.push(d);weeks.at(-1).days.push(d)}
+  else{const d=days.at(-1),t={id:d.d+'-'+d.ts.length,day:d,v:p[0],x:p[1],m:+p[2]||0,opt:p[1].startsWith('Optioneel')};d.ts.push(t);tasks[t.id]=t}
+}
+const all=Object.values(tasks),$=s=>document.querySelector(s);
+const dt=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const fmt=(s,o)=>dt(s).toLocaleDateString('nl-NL',o);
+const iso=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,0)+'-'+String(d.getDate()).padStart(2,0)};
+const until=s=>Math.round((dt(s)-dt(iso()))/864e5);
+const long={weekday:'long',day:'numeric',month:'long'},cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* opslag: {id:[klaar,tijdstip]}; de nieuwste wijziging wint */
+const KEY='se2-rooster-v1';let S={},saved=true,sync='';
+const ok=(id,e)=>tasks[id]&&Array.isArray(e)&&typeof e[1]=='number';
+const merge=o=>{for(const[id,e]of Object.entries(o||{}))if(ok(id,e)&&e[1]>(S[id]?.[1]||0))S[id]=[!!e[0],e[1]]};
+const load=()=>{try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}};
+const store=()=>{try{load();localStorage.setItem(KEY,JSON.stringify(S));saved=true}catch{saved=false}};
+const isDone=id=>!!S[id]?.[0];
+const set=(id,v)=>{S[id]=[v,Math.max(Date.now(),(S[id]?.[1]||0)+1)];store();push(id);paint()};
+load();store();
+
+let tab='dag',today,cur,wk;
+const pick=()=>{today=iso();const d=days.find(x=>x.d>=today)||days.at(-1);cur=days.indexOf(d);wk=d.w};
+pick();
+
+const stat=ts=>{const r=ts.filter(t=>!t.opt);return[r.filter(t=>isDone(t.id)).length,r.length]};
+const pct=([a,b])=>b?a/b*100+'%':'0%';
+const chip=v=>`<span class="chip" style="--a:${VAK[v][1]};--b:${VAK[v][2]}">${VAK[v][0]}</span>`;
+const item=(t,when)=>`<li class="${t.v=='T'?'ex':''}"><label class="task"><input type="checkbox" id="c-${t.id}" data-id="${t.id}">${chip(t.v)}<span class="min">${when?fmt(t.day.d,{weekday:'short',day:'numeric',month:'short'})+(t.m?' · ':''):''}${t.m?t.m+' min':''}</span><span class="txt">${t.x}</span></label></li>`;
+const list=(ts,w)=>`<ul>${ts.map(t=>item(t,w)).join('')}</ul>`;
+const free=d=>`<div class="free"><b>Vrij</b>${d.free}</div>`;
+const load2=d=>[d.tot&&(d.free?'Vrij':d.tot+' min'),d.note].filter(Boolean).join(' · ');
+
+const views={
+dag(){const d=days[cur],late=d.d==today?all.filter(t=>t.day.d<today&&!t.opt&&t.v!='T'&&!isDone(t.id)):[];
+ return`<div class="dh"><h2>${d.d==today?'Vandaag, ':''}${d.d==today?fmt(d.d,long):cap(fmt(d.d,long))}</h2><button class="ib" id="prev" aria-label="Vorige dag" ${cur?'':'disabled'}>‹</button><button class="ib" id="nextd" aria-label="Volgende dag" ${cur<days.length-1?'':'disabled'}>›</button></div>
+ <p class="mut">${load2(d)}</p>${d.free?free(d):list(d.ts)+`<p class="done" data-day="${cur}" role="status"></p>`}
+ ${late.length?`<h3>Nog open van eerder</h3>${list(late,1)}`:''}
+ ${d.d!=today&&days.some(x=>x.d==today)?'<div class="act"><button id="now">Naar vandaag</button></div>':''}`},
+week(){const w=weeks[wk];
+ return`<div class="wk" role="group" aria-label="Kies een week">${weeks.map((x,i)=>`<button id="w${i}" data-w="${i}" aria-label="Week ${i+1}" ${i==wk?'aria-current="true"':''}>${i+1}</button>`).join('')}</div>
+ <h2 style="font-size:26px">Week ${wk+1}: ${w.t}</h2><div class="bar" data-bar="w${wk}"></div><p class="mut note" data-count="w${wk}"></p><p class="mut">${w.n}</p>
+ ${w.days.map(d=>`<div class="day"><h3>${cap(fmt(d.d,long))}</h3><span class="min">${d.tot&&!d.free?d.tot+' min':''}</span></div>${d.note?`<p class="mut">${d.note}</p>`:''}${d.free?free(d):list(d.ts)}`).join('')}`},
+vak(){return`<h2 style="font-size:26px">Toetsen</h2><ul>${TOETS.map(([s,n])=>{const u=until(s);return`<li><button class="tt" id="t-${s}" data-go="${s}"><span class="num">${u>0?u:u?'✓':'!'}<small>${u>1?'dagen':u==1?'dag':u?'geweest':'vandaag'}</small></span><span><b>${n}</b><br><span class="mut">${cap(fmt(s,long))}</span></span></button></li>`}).join('')}</ul>
+ <h3>Voortgang en werkwijze per vak</h3><ul>${Object.keys(VAK).filter(v=>v!='T').map(v=>`<li class="row"><div>${chip(v)}<span class="min" data-count="v${v}"></span></div><div class="bar" data-bar="v${v}"></div><p class="mut">${VAK[v][3]}</p></li>`).join('')}</ul>
+ <h3>Vinkjes bewaren</h3><p class="mut" id="where"></p>
+ <div class="act"><button id="copy">Kopieer reservekopie</button><button id="paste">Zet kopie terug</button></div>
+ <div id="box" hidden><label for="code" class="mut">Code van je reservekopie</label><textarea id="code" autocomplete="off" spellcheck="false"></textarea><div class="act"><button id="apply">Terugzetten</button></div></div><p class="mut note" id="msg" role="status"></p>`}};
+const group=k=>k[0]=='w'?weeks[+k.slice(1)].days.flatMap(d=>d.ts):all.filter(t=>t.v==k[1]);
+
+function paint(){ // werkt alleen bij wat veranderde
+  document.querySelectorAll('[data-id]').forEach(e=>e.checked=isDone(e.dataset.id));
+  document.querySelectorAll('[data-bar]').forEach(e=>e.style.setProperty('--p',pct(stat(group(e.dataset.bar)))));
+  document.querySelectorAll('[data-count]').forEach(e=>{const[a,b]=stat(group(e.dataset.count));e.textContent=a==b?(e.dataset.count[0]=='w'?'Week afgerond':'Alles klaar'):`${a} van ${b} klaar`});
+  document.querySelectorAll('#strip button').forEach((e,i)=>{const s=stat(days[i].ts);e.style.setProperty('--p',pct(s));e.setAttribute('aria-label',fmt(days[i].d,long)+(days[i].free?', vrij':`, ${s[0]} van ${s[1]} klaar`)+(e.className?', toets':''))});
+  const p=$('[data-day]');if(p){const[a,b]=stat(days[cur].ts);p.textContent=a==b?'Alles van deze dag is klaar.':`${a} van ${b} klaar`}
+  const w=$('#where');if(w)w.textContent=!saved&&sync!='on'?'Let op: deze browser bewaart niets. Open de app in een gewoon venster, niet in privémodus.':sync=='on'?'Je vinkjes worden online bewaard en lopen gelijk op al je apparaten.':'Je vinkjes staan alleen op dit toestel. Open de app steeds via het icoon op je beginscherm, en maak af en toe een reservekopie.';
+}
+function top(){
+  const n=TOETS.find(t=>t[0]>=today),u=n&&until(n[0]);
+  $('#next').innerHTML=!n?'<div><b>Alle toetsen zijn geweest</b></div>':u?`<span class="num">${u}</span><div>${u==1?'dag':'dagen'} tot de toets<b>${n[1]}</b></div>`:`<div>Vandaag is de toets<b>${n[1]}</b></div>`;
+  $('#strip').innerHTML=days.map((d,i)=>`<button id="d${i}" data-i="${i}" class="${d.ts.some(t=>t.v=='T')?'t':''}">${fmt(d.d,{weekday:'short'})}<b>${+d.d.slice(8)}</b>${d.free?'':'<i></i>'}</button>`).join('');
+}
+function render(up){
+  const f=document.activeElement?.id;
+  $('#main').innerHTML=views[tab]();
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.tab==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('#strip button').forEach((b,i)=>tab=='dag'&&i==cur?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current'));
+  const s=$('#strip'),b=s.children[cur];if(tab=='dag')s.scrollLeft=b.offsetLeft-s.clientWidth/2+24;
+  paint();if(f)document.getElementById(f)?.focus({preventScroll:true});if(up)$('#scroll').scrollTop=0;
+}
+const go=i=>{cur=Math.max(0,Math.min(days.length-1,i));wk=days[cur].w;tab='dag';render()};
+const say=t=>$('#msg').textContent=t;
+document.addEventListener('change',e=>{const id=e.target.dataset?.id;if(id)set(id,e.target.checked)});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.tab){tab=D.tab;render(1)}
+  else if(D.i)go(+D.i);
+  else if(D.w){wk=+D.w;render()}
+  else if(D.go){go(days.findIndex(d=>d.d==D.go));$('#scroll').scrollTop=0}
+  else if(b.id=='prev')go(cur-1);
+  else if(b.id=='nextd')go(cur+1);
+  else if(b.id=='now')go(days.findIndex(d=>d.d==today));
+  else if(b.id=='copy'){const c='SE2:'+all.filter(t=>isDone(t.id)).map(t=>t.id).join(',');
+    try{await navigator.clipboard.writeText(c);say('Gekopieerd. Plak de code bijvoorbeeld in je notities.')}
+    catch{$('#box').hidden=false;$('#code').value=c;$('#code').select();say('Kopieer de code hierboven zelf.')}}
+  else if(b.id=='paste'){$('#box').hidden=false;$('#code').value='';$('#code').focus();say('')}
+  else if(b.id=='apply'){const c=$('#code').value.trim(),ids=c.startsWith('SE2:')?c.slice(4).split(',').filter(x=>tasks[x]):[];
+    if(!ids.length)return say('Dit is geen geldige code. Een code begint met SE2:');
+    const n=ids.filter(x=>!isDone(x));n.forEach(x=>S[x]=[true,Date.now()]);store();n.forEach(push);paint();$('#box').hidden=true;say(`${n.length} ${n.length==1?'vinkje':'vinkjes'} teruggezet.`)}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!=today){pick();top();render()}});
+addEventListener('storage',e=>{if(e.key==KEY){load();paint()}});
+
+const push=()=>{};
+top();render();navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script></body></html>
