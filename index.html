@@ -86,185 +86,204 @@ nav [aria-current]{background:var(--top);color:var(--topink)}
 {
 // # week|titel|toelichting   = datum|totaal in pdf|opmerking   vak|taak|minuten|eigen id (voor later toegevoegde taken, zodat bestaande vinkjes kloppen)
 const RAW=`
-#15 – 20 december|Laatste schooldagen: max. 30–60 min per dag. Vanaf za 19 dec is het vakantie (3–4 uur per dag).
-=2026-12-15|verplaatst||De taken van deze dag staan nu op zaterdag 19 en zondag 20 december.
-=2026-12-16|60|
-E|Overzicht van alle SE2-thema’s maken; begin met hoofdstuk 1|45
-N|PowerPoints bekijken; start checklist essayconventies|15
+#15 – 20 december|Laatste schooldagen: max. 60 min per dag, vrijdag iets meer. Daardoor is het weekend lichter: ongeveer 3 uur per dag.
+=2026-12-15|verplaatst||De taken van deze dag staan nu op woensdag 16 en vrijdag 18 december.
+=2026-12-16|15|
+D|Gedichten kiezen en een leerplanning maken|15|r1
 =2026-12-17|60|
-G|Start China: tijdlijn en belangrijkste ontwikkelingen|45
-L|Samenvatting roman 1: personages, thema’s, motieven|15
-=2026-12-18|60|
-M|Eerste deel uit het boek leren; kernbegrippenlijst per paragraaf|30
-B|Filmidee, verhaalopbouw, taken en benodigdheden uitschrijven|30
-=2026-12-19|240|Kerstvakantie
-D|Gedichten kiezen en een leerplanning maken|15|v1
-W|Diagnostische set SE2-opgaven, eerste deel; markeer de vraagtypen die niet soepel gaan|15|v2
-W|Oud examen: SE2-vragen selecteren en volledig verbeteren|90
-E|Oud examen; schrijf bij elke fout op welke theorie je miste|90
-D|Gedicht 1 uit het hoofd leren|30
-=2026-12-20|235|
-W|Diagnostische set SE2-opgaven, tweede deel; markeer de vraagtypen die niet soepel gaan|25|v1
-M|Boek leren, schema’s maken, jezelf overhoren zonder boek|90
-G|China verdiepen; oorzaak-gevolgschema’s; 5 examenvragen|75
-L|Samenvatting roman 2 lezen|45
+G|Start China: tijdlijn en belangrijkste ontwikkelingen|45|0
+L|Samenvatting roman 1: personages, thema’s, motieven|15|1
+=2026-12-18|100|Iets meer, zodat het weekend lichter is
+W|Diagnostische set SE2-opgaven; markeer de vraagtypen die niet soepel gaan|40|r1
+E|Overzicht van alle SE2-thema’s maken; begin met hoofdstuk 1|30|r2
+M|Eerste paragraaf uit het boek leren; kernbegrippenlijst maken|20|r3
+D|Gedicht 1: 2 × 5 min, verspreid over de dag|10|r4
+=2026-12-19|170|Kerstvakantie
+W|Oud examen: SE2-vragen selecteren en volledig verbeteren|75|0
+E|Oud examen; schrijf bij elke fout op welke theorie je miste|75|1
+D|Gedicht 1 leren: 2 × 10 min, verspreid over de dag|20|r1
+=2026-12-20|180|
+M|Boek leren, schema’s maken en examenopdrachten bij deze stof|65|r1
+G|China: 3 video’s van Geschiedenis met Jort + aantekeningen|35|r2
+G|China: boek en aantekeningen ernaast, daarna examenopdrachten|35|r3
+L|Samenvatting roman 2 lezen|25|2
+D|Gedicht 1 leren: 2 × 10 min, verspreid over de dag|20|r4
 #21 – 27 december|Kerstvakantie: 3–4 uur per dag. Pauze van 5–10 min bij blokken langer dan 60–75 min.
 =2026-12-21|240|
-W|Oude-examenset op tijd; verbeter en noteer terugkerende fouten|90
-E|Theorieblok + 8–10 toepassingsvragen|75
-N|Essay 1 schrijven met de conventies-checklist|45
-D|Luisteroefening; transcript en antwoorden controleren|30
-=2026-12-22|240|
-G|Context Steden en burgers volledig leren: tijdlijn + kernbegrippen|90
-M|Boek leren + examenopdrachten bij de behandelde stof|90
-B|Storyboard en shotlist voor je film uitwerken|60
+W|Oude-examenset op tijd; verbeter en noteer terugkerende fouten|90|0
+E|Theorieblok + 8–10 examenopdrachten|75|r1
+G|China: volgende 3 video’s van Geschiedenis met Jort + aantekeningen|35|r2
+D|Gedicht 1 uit het hoofd opzeggen: 2 × 10 min|20|r3
+D|Luisteroefening; transcript en antwoorden controleren|20|3
+=2026-12-22|240|Filmdag
+B|Filmdag: verhaal en shotlist afmaken, daarna alle opnames|120|r1
+M|Boek leren + examenopdrachten bij de behandelde stof|75|1
+W|Foutenlijst: korte set examenopdrachten over één lastig onderdeel|25|r2
+D|Gedicht 2 leren: 2 × 10 min, verspreid over de dag|20|r3
 =2026-12-23|240|
-W|Oud examen, focus op lastige onderdelen; fouten opnieuw zonder uitwerking|90
-E|Oude-examenvragen over de behandelde hoofdstukken|90
-D|Gedicht 1 herhalen, gedicht 2 leren|30
-L|Bronnenpakket lezen + aantekeningen maken|30
-=2026-12-24|150|Lichtere dag
-G|Context de Verlichting leren; vergelijk met Steden en burgers|75
-N|Essay 2 schrijven of essay 1 herschrijven|45
-D|Leesoefening; markeer signaal- en verwijswoorden|30
-=2026-12-25|vrij|Feestdag|Geen verplichte studie. Eventueel max. 20 min gedichten rustig herhalen.
+W|Oud examen, focus op lastige onderdelen; fouten opnieuw zonder uitwerking|75|0
+G|Steden en burgers: boek en aantekeningen leren, tijdlijn + kernbegrippen|60|r1
+G|Steden en burgers: examenopdrachten maken en nakijken|30|r2
+E|Oude-examenvragen over de behandelde hoofdstukken|55|1
+D|Gedicht 2 leren: 2 × 10 min, verspreid over de dag|20|r3
+=2026-12-24|140|Lichtere dag
+G|Verlichting: boek en aantekeningen leren; vergelijk met Steden en burgers|50|r1
+G|Verlichting: examenopdrachten maken en nakijken|25|r2
+N|PowerPoints bekijken en essay 1 schrijven met de conventies als checklist|45|r3
+D|Gedicht 2 leren: 2 × 10 min, verspreid over de dag|20|r4
+=2026-12-25|vrij|Feestdag|Geen verplichte studie. Eventueel 2 × 5 min gedichten rustig herhalen.
 =2026-12-26|240|
-W|Gemengde oude-examenvragen onder tijdsdruk|90
-E|Oud examen; berekeningen en uitlegvragen zorgvuldig nakijken|90
-M|Boek herhalen + examenopdrachten maken|60
-=2026-12-27|210|
-G|China actief leren: begrippenkaart + examenvragen|90
-L|Samenvatting roman 3; vergelijk de drie romans op thema’s|60
-D|Luisteroefening|30
-B|Opnames of uitwerking van je film|30
+W|Gemengde oude-examenvragen onder tijdsdruk|80|0
+E|Oud examen; berekeningen en uitlegvragen zorgvuldig nakijken|80|1
+M|Boek herhalen + examenopdrachten maken|60|2
+D|Gedichten 1 en 2 herhalen: 2 × 10 min|20|r1
+=2026-12-27|240|
+G|China: volgende 3 video’s van Geschiedenis met Jort + aantekeningen|35|r1
+G|China: begrippenkaart uit boek en aantekeningen + examenopdrachten|55|r2
+M|Volgende paragrafen leren + examenopdrachten|40|r3
+L|Samenvatting roman 3; vergelijk de drie romans op thema’s|45|1
+D|Gedicht 2 uit het hoofd opzeggen: 2 × 10 min|20|r4
+E|Foutenlijst herhalen + korte set examenopdrachten|45|r5
 #28 december – 3 januari|Kerstvakantie: verdiepen en veel examengericht oefenen.
 =2026-12-28|240|
-W|Oud examen op tijd; verbeter en maak een foutenlijst|90
-E|Theorie herhalen + set examenvragen|75
-M|Nieuw boekgedeelte leren; begrippen ophalen zonder boek|45
-D|Gedicht 2 uit het hoofd oefenen|30
-=2026-12-29|240|
-G|Alle drie de contexten in schema’s; extra aandacht voor China|90
-W|Zwakke vraagtypen opnieuw oefenen|75
-B|Filmopnames of montage|75
-=2026-12-30|240|
-E|Oud examen volledig nakijken; theorie bij fouten opzoeken|90
-M|Boek leren + examenopdrachten; antwoorden volledig formuleren|75
-N|Essay 3: let op structuur, register en linking words|45
-D|Gedichten 1 en 2 herhalen|30
+W|Oud examen op tijd; verbeter en maak een foutenlijst|90|0
+E|Theorie herhalen + set examenopdrachten|75|r1
+M|Nieuw boekgedeelte leren + examenopdrachten|55|r2
+D|Gedichten 1 en 2 opzeggen: 2 × 10 min|20|r3
+=2026-12-29|235|Montagedag
+B|Montagedag: film monteren en afronden|75|r1
+W|Zwakke vraagtypen opnieuw oefenen met examenopdrachten|80|r2
+G|Alle drie de contexten in schema’s + examenopdrachten; extra aandacht voor China|60|r3
+D|Gedichten 1 en 2 opzeggen: 2 × 10 min|20|r4
+=2026-12-30|235|
+E|Oud examen volledig nakijken; theorie bij fouten opzoeken|80|0
+M|Boek leren + examenopdrachten; antwoorden volledig formuleren|70|1
+G|China: volgende 3 video’s van Geschiedenis met Jort + aantekeningen|35|r1
+L|Bronnenpakket lezen + aantekeningen maken|30|r2
+D|Gedichten 1 en 2 opzeggen: 2 × 10 min|20|r3
 =2026-12-31|180|Oudejaarsdag, stop op tijd
-W|Korte oude-examenset; fouten opnieuw maken|75
-E|Foutenlijst doornemen|30
-D|Gedichten 1 en 2 reproduceren; reader literatuurgeschiedenis|45
-L|Bronnen herlezen; citaten en argumenten noteren|30
-=2027-01-01|vrij|Nieuwjaarsdag|Geen verplichte studie.
+W|Korte oude-examenset; fouten opnieuw maken|80|0
+E|Foutenlijst doornemen + examenopdrachten bij je fouten|60|r1
+D|Gedichten 1 en 2 opschrijven zonder spieken: 2 × 10 min|20|r2
+D|Reader literatuurgeschiedenis, eerste deel|20|r3
+=2027-01-01|vrij|Nieuwjaarsdag|Geen verplichte studie. Eventueel 2 × 5 min gedichten rustig herhalen.
 =2027-01-02|240|
-W|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90
-E|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90
-G|China-herhaling + examenvragen|60
-=2027-01-03|210|
-M|Grote delen uit het boek herhalen + set examenopdrachten|75
-D|Luister- en leesoefening; noteer welke strategieën helpen|45
-L|Oefenessay 1 schrijven met bronnen|45
-B|Laatste montage / afronding van je film|45
+W|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90|0
+E|Oud examen onder toetsomstandigheden; daarna fouten analyseren|90|1
+G|China: examenopdrachten; zoek fouten op in boek en aantekeningen|40|r1
+D|Gedichten 1 en 2 opzeggen: 2 × 10 min|20|r2
+=2027-01-03|230|
+M|Grote delen uit het boek herhalen + set examenopdrachten|75|0
+G|China: volgende 3 video’s van Geschiedenis met Jort + examenopdrachten|60|r1
+L|Oefenessay 1 schrijven met bronnen|45|2
+D|Luister- en leesoefening; noteer welke strategieën helpen|30|1
+D|Gedichten 1 en 2 opzeggen: 2 × 10 min|20|r2
 #4 – 10 januari|Laatste voorbereiding: 2–2,5 uur per dag. Geef tijd aan het eerstvolgende examen.
 =2027-01-04|150|
-W|Oud examen, focus op de twee zwakste onderdelen|60
-E|Theorie herhalen + examenvragen over lastigste onderwerpen|60
-M|Begrippen actief ophalen|30
+W|Oud examen, focus op de twee zwakste onderdelen|50|0
+E|Theorie herhalen + examenopdrachten over lastigste onderwerpen|50|r1
+M|Begrippen actief ophalen + examenopdrachten|35|r2
+D|Gedichten opzeggen: 3 × 5 min|15|r3
 =2027-01-05|150|
-G|China grondig herhalen; tijdlijn; een langere examenvraag|60
-N|Essay 4 schrijven of een eerder essay verbeteren|45
-D|Reader literatuurgeschiedenis leren|45
+G|China herhalen uit boek en aantekeningen; een langere examenopdracht|60|r1
+N|Essay 2 schrijven, of essay 1 verbeteren|45|r2
+D|Reader literatuurgeschiedenis leren|30|2
+D|Gedichten opzeggen: 3 × 5 min|15|r3
 =2027-01-06|150|
-W|Oud examen op tijd; verbeter elke vraag, fouttypen opnieuw|60
-E|Oude-examenvragen en berekeningen oefenen|60
-L|Oefenessay 2 schrijven met bronnen|30
+W|Oud examen op tijd; verbeter elke vraag, fouttypen opnieuw|60|0
+E|Oude-examenvragen en berekeningen oefenen|50|1
+L|Oefenessay 2 schrijven met bronnen|30|2
+D|Gedichten opzeggen: 2 × 5 min|10|r1
 =2027-01-07|150|
-M|Boek leren + examenopdrachten; kun je de theorie toepassen?|60
-G|Steden en burgers + Verlichting herhalen met oude examenvragen|60
-D|Gedichten hardop uit het hoofd opzeggen|30
+M|Boek leren + examenopdrachten; kun je de theorie toepassen?|60|0
+G|Steden en burgers + Verlichting herhalen met oude examenvragen|60|1
+W|Formules en stappen ophalen + een korte examenopdracht|15|r1
+D|Gedichten opzeggen: 3 × 5 min|15|r2
 =2027-01-08|150|
-N|Conventies actief reproduceren; essay-opzet maken|45
-D|Lees- en luisteroefening; fouten analyseren|45
-L|Drie romans vergelijken; bronnen doornemen|30
-E|Foutenlijst herhalen|30
+E|Foutenlijst herhalen + examenopdrachten bij je fouten|45|r1
+G|China: 3 video’s van Geschiedenis met Jort over wat nog lastig is|30|r2
+L|Drie romans vergelijken; bronnen doornemen|30|2
+D|Lees- en luisteroefening; fouten analyseren|30|1
+D|Gedichten opzeggen: 3 × 5 min|15|r3
 =2027-01-09|150|
-W|Groot deel van een oud examen of SE2-set onder tijdsdruk|90
-M|Examenopdrachten bij zwakke onderdelen|60
+W|Groot deel van een oud examen of SE2-set onder tijdsdruk|75|0
+M|Examenopdrachten bij zwakke onderdelen|60|1
+D|Gedichten opzeggen: 3 × 5 min|15|r1
 =2027-01-10|150|
-E|Examenset onder tijdsdruk; daarna nakijken|75
-G|Oud examen/essayvragen; fouten verdelen over de drie contexten|75
+E|Examenset onder tijdsdruk; daarna nakijken|65|0
+G|Oud examen/essayvragen; fouten verdelen over de drie contexten|70|1
+D|Gedichten opzeggen: 3 × 5 min|15|r1
 #11 – 17 januari|Toetsweek 1: Engels, Duits, MAW. Extra voorbereiding op Economie, Geschiedenis en Wiskunde A.
 =2027-01-11|150|
-N|Laatste essayconventies en essaystructuur herhalen|45
-D|Gedichten uit het hoofd + korte luisteroefening|45
-M|Kernstof herhalen + examenvragen maken|60
+N|Essayconventies en essaystructuur herhalen|30|r1
+D|Gedichten uit het hoofd + korte luisteroefening|45|1
+M|Kernstof herhalen + examenvragen maken|60|2
+W|Foutenlijst: een korte examenopdracht|15|r2
 =2027-01-12|120|Stop op tijd, spullen klaarleggen
-N|Lichte herhaling conventies; geen nieuw essay meer|30
-M|Begrippen en theorie ophalen zonder boek|45
-D|Gedichten en literatuurgeschiedenis kort herhalen|45
+N|Lichte herhaling conventies; geen nieuw essay meer|30|0
+M|Begrippen en theorie ophalen zonder boek|45|1
+D|Gedichten en literatuurgeschiedenis kort herhalen|45|2
 =2027-01-13||Toetsdag
-T|Engels (120 min, op computer)|
-D|Optioneel: gedichten/reader herhalen, alleen als je energie hebt|45
+T|Engels (120 min, op computer)||0
+D|Optioneel: gedichten/reader herhalen, alleen als je energie hebt|45|1
 =2027-01-14|180|
-D|Gedichten uit het hoofd + reader literatuurgeschiedenis|60
-M|Begrippen ophalen + 4–6 examenopdrachten (zwakke onderdelen)|90
-E|Formules en begrippen rustig ophalen|30
+D|Gedichten uit het hoofd + reader literatuurgeschiedenis|60|0
+M|Begrippen ophalen + 4–6 examenopdrachten (zwakke onderdelen)|90|1
+E|Formules en begrippen rustig ophalen|30|2
 =2027-01-15||Toetsdag
-T|Duits (75 min) en MAW (volgens rooster)|
-E|Optioneel na pauze: formules, begrippen, foutenlijst|60
-G|Optioneel: China-tijdlijn doornemen|30
+T|Duits (75 min) en MAW (volgens rooster)||0
+E|Optioneel na pauze: formules, begrippen, foutenlijst|60|1
+G|Optioneel: China-tijdlijn doornemen|30|2
 =2027-01-16|270|Blokken met pauzes
-E|Kernmodellen, berekeningen, foutenlijst; korte examenvragenset|120
-G|China + de contexten; examenvragen; fouten herhalen|105
-W|Foutenlijst; zwakke vraagtypen opnieuw oefenen|45
+E|Kernmodellen, berekeningen, foutenlijst; korte examenvragenset|120|0
+G|China + de contexten: Jort-video’s bij lastige delen, daarna examenopdrachten|105|r1
+W|Foutenlijst; zwakke vraagtypen opnieuw oefenen|45|2
 =2027-01-17|270|Stop op tijd
-E|Oude-examenvragen op tijd (EC2/EC7); volledig nakijken|105
-G|Oud examen/essayvragen; extra China, dan Steden en burgers, Verlichting|105
-W|Oude-examenvragen op tijd; vraagtypen uit je foutenlijst|60
+E|Oude-examenvragen op tijd (EC2/EC7); volledig nakijken|105|0
+G|Oud examen/essayvragen; extra China, dan Steden en burgers, Verlichting|105|1
+W|Oude-examenvragen op tijd; vraagtypen uit je foutenlijst|60|2
 #18 – 24 januari|Toetsweek 2: Economie, Geschiedenis, Nederlands, Wiskunde A. Daarna alleen nog Kunst Algemeen.
 =2027-01-18||Toetsdag
-T|Economie (EC2/EC7) en Geschiedenis (150 min)|
-L|Optioneel na rust: kernpunten romans + essaystructuur|30
-W|Optioneel: formule- en stappenoverzicht bekijken|30
+T|Economie (EC2/EC7) en Geschiedenis (150 min)||0
+L|Optioneel na rust: kernpunten romans + essaystructuur|30|1
+W|Optioneel: formule- en stappenoverzicht bekijken|30|2
 =2027-01-19||Toetsdag
-L|Vooraf: kernpunten van de drie romans + essaystructuur|25
-T|Nederlands (op computer)|
-W|Na pauze: oud-examenset op tijd (±75 min) + fouten analyseren (±45 min)|120
+L|Vooraf: kernpunten van de drie romans + essaystructuur|25|0
+T|Nederlands (op computer)||1
+W|Na pauze: oud-examenset op tijd (±75 min) + fouten analyseren (±45 min)|120|2
 =2027-01-20||Uitloopdag
-W|Vooraf alleen formule-/stappenoverzicht en foutenlijst. Geen nieuwe stof.|30
-T|Wiskunde A. Daarna: toetsweek afgerond!|
+W|Vooraf alleen formule-/stappenoverzicht en foutenlijst. Geen nieuwe stof.|30|0
+T|Wiskunde A. Daarna: toetsweek afgerond!||1
 =2027-01-21|60|Alleen Kunst Algemeen
-K|Toetsstof, thema’s, begrippen en lesmateriaal verzamelen; overzicht maken|60
+K|Toetsstof, thema’s, begrippen en lesmateriaal verzamelen; overzicht maken|60|0
 =2027-01-22|75|
-K|Eerste deel van de stof leren; begrippenlijst maken|75
+K|Eerste deel van de stof leren; begrippenlijst maken|75|0
 =2027-01-23|90|
-K|Leer verder; koppel begrippen aan kunstwerken/voorbeelden uit de les|90
+K|Leer verder; koppel begrippen aan kunstwerken uit de les; eerste examenopdrachten|90|r1
 =2027-01-24|60|
-K|Actief herhalen zonder boek; toepassingsvragen oefenen|60
+K|Actief herhalen zonder boek; examenopdrachten maken en nakijken|60|r1
 #25 – 29 januari|Alleen Kunst Algemeen. Toets op vrijdag 29 januari.
 =2027-01-25|60|
-K|Lastigste onderdeel leren en een schema maken|60
+K|Lastigste onderdeel leren, schema maken en examenopdrachten hierover|60|r1
 =2027-01-26|75|
-K|Oefenvragen maken en fouten verbeteren|75
+K|Examenopdrachten maken en fouten verbeteren|75|r1
 =2027-01-27|75|
-K|Alle thema’s herhalen; begrippen toepassen op voorbeelden|75
+K|Alle thema’s herhalen; begrippen toepassen in examenopdrachten|75|r1
 =2027-01-28|45–60|Op tijd stoppen
-K|Laatste herhaling van kernbegrippen en voorbeelden|
+K|Laatste herhaling van kernbegrippen en voorbeelden||0
 =2027-01-29||Toetsdag
-K|Vooraf alleen kort je kernoverzicht bekijken|
-T|Kunst Algemeen|`;
+K|Vooraf alleen kort je kernoverzicht bekijken||0
+T|Kunst Algemeen||1`;
 const VAK={
 W:['Wiskunde A','#cfe2ff','#173f7d','Oude examens: eerst zelf maken, dan nakijken, fouttypen noteren en vergelijkbare vragen opnieuw maken.'],
 E:['Economie','#d0f0d8','#145229','Wissel theorie en examenopgaven af. Schrijf bij berekeningen waarom je een formule of stap gebruikt.'],
 M:['MAW','#ffdfbf','#753b06','Veel boek leren; sluit elk leerblok af met examenopdrachten. Oefen definities én toepassen.'],
-G:['Geschiedenis','#f0dcc6','#5d3a18','China krijgt extra tijd (nieuw). Leer de drie contexten, oefen daarna veel oude examens.'],
+G:['Geschiedenis','#f0dcc6','#5d3a18','China: steeds 3 video’s van Geschiedenis met Jort, met boek en aantekeningen ernaast. Sluit elke context af met examenopdrachten.'],
 L:['Nederlands','#e2d8fa','#46278a','Lees de drie romansamenvattingen, bestudeer de bronnen en schrijf meerdere essays met bronverwijzingen.'],
-D:['Duits','#fff0ad','#614b00','Geen woordjeslijsten: gedichten uit het hoofd, reader literatuurgeschiedenis, luisteren en lezen.'],
-N:['Engels','#c9eef0','#0f4c52','Schrijf meerdere essays; gebruik de PowerPoints als checklist voor conventies en opbouw.'],
-B:['Kunst BV','#ffd6e6','#861f4e','Film klaar vóór 4 januari.'],
-K:['Kunst Algemeen','#dfdfff','#33339c','Begint pas op 21 januari.'],
+D:['Duits','#fff0ad','#614b00','Gedichten leren in korte stukjes, elke dag een paar keer. Daarnaast reader literatuurgeschiedenis, luisteren en lezen. Geen woordjeslijsten.'],
+N:['Engels','#c9eef0','#0f4c52','Twee oefenessays zijn genoeg; gebruik de PowerPoints als checklist voor conventies en opbouw.'],
+B:['Kunst BV','#ffd6e6','#861f4e','Filmdag op 22 december, montagedag op 29 december. Film klaar vóór 4 januari.'],
+K:['Kunst Algemeen','#dfdfff','#33339c','Begint pas op 21 januari. Leer de stof en oefen met examenopdrachten.'],
 T:['Toets','#ffd0cb','#a01c14','']};
 const TOETS=[['2027-01-13','Engels'],['2027-01-15','Duits en MAW'],['2027-01-18','Economie en Geschiedenis'],['2027-01-19','Nederlands'],['2027-01-20','Wiskunde A'],['2027-01-29','Kunst Algemeen']];
 const weeks=[],days=[],tasks={};
