@@ -1,4 +1,4 @@
-const C='se2-de6c50c4';
+const C='se2-6f1b224a';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('se2-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const bewaar=async(q,r)=>{if(r.ok||r.type==='opaque')await(await caches.open(C)).put(q,r.clone());return r};
